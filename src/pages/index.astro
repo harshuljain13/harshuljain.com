@@ -283,10 +283,10 @@ const footerLinks = profileLinks.filter(l => ['GitHub', 'Google Scholar', 'Subst
             <h3 class="text-[15px] font-semibold leading-snug mb-2 group-hover:text-accent transition-colors">{proj.name}</h3>
             <p class="text-[13px] text-muted leading-relaxed">{proj.tagline}</p>
             {proj.parts && (
-              <ul class="relative z-[2] mt-4 pt-4 border-t border-line space-y-1.5">
+              <ul class="relative z-[2] pointer-events-none mt-4 pt-4 border-t border-line space-y-1.5">
                 {proj.parts.map(part => (
                   <li>
-                    <a href={part.href} target="_blank" rel="noopener" class="flex items-baseline justify-between gap-3 text-[13px] hover:text-accent transition-colors">
+                    <a href={part.href} target="_blank" rel="noopener" class="pointer-events-auto flex items-baseline justify-between gap-3 text-[13px] hover:text-accent transition-colors">
                       <span class="font-medium">{part.name}</span>
                       <span class="text-[11px] font-mono text-muted">{part.note}</span>
                     </a>
