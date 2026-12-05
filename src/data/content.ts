@@ -308,9 +308,9 @@ export const papers: Paper[] = [
     title:
       'Silent Blending in Cross-Paradigm Health Agents: Paradigm-Aware Retrieval for Disclosing Disagreement Across Allopathic, Ayurvedic and Fitness Knowledge',
     authors: 'H. Jain, P. Khatri, T. Sah, M. Abraar, S. Panat',
-    venue: 'W3PHIAI-27 Workshop @ AAAI 2027 · arXiv:2612.01547',
+    venue: 'arXiv preprint arXiv:2612.01547',
     year: '2026',
-    status: 'accepted',
+    status: 'preprint',
     summary:
       'Health agents that retrieve from allopathic, Ayurvedic and fitness sources can merge disagreeing advice into one confident answer. Paradigm-aware retrieval over a 710-chunk provenance-tagged corpus lifts conflict F1 from 45.8 to 51.7 — reported honestly as not yet significant.',
     arxiv: 'https://arxiv.org/abs/2612.01547',
