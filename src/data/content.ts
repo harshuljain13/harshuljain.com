@@ -279,7 +279,7 @@ export type Paper = {
   authors: string;
   venue: string;
   year: string;
-  status: 'published' | 'preprint';
+  status: 'published' | 'accepted' | 'preprint';
   summary: string;
   /** Google Scholar citation count */
   cites?: number;
@@ -294,6 +294,37 @@ export type Paper = {
  * do not add an entry until it has a public arXiv/DOI link.
  */
 export const papers: Paper[] = [
+  {
+    title: 'EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability',
+    authors: 'D. Sah, T. Sah, H. Jain, T. Sah, S. Pradhan',
+    venue: 'arXiv preprint arXiv:2612.01881',
+    year: '2026',
+    status: 'preprint',
+    summary:
+      'A PostgreSQL gym of 83 tasks where agents can finish the ticket and still corrupt the database — duplicate refunds, racing security patches, frozen accounts. A commit gate before the database blocks every observed single-agent unsafe write in under 10 ms p99.',
+    arxiv: 'https://arxiv.org/abs/2612.01881',
+  },
+  {
+    title:
+      'Silent Blending in Cross-Paradigm Health Agents: Paradigm-Aware Retrieval for Disclosing Disagreement Across Allopathic, Ayurvedic and Fitness Knowledge',
+    authors: 'H. Jain, P. Khatri, T. Sah, M. Abraar, S. Panat',
+    venue: 'W3PHIAI-27 Workshop @ AAAI 2027 · arXiv:2612.01547',
+    year: '2026',
+    status: 'accepted',
+    summary:
+      'Health agents that retrieve from allopathic, Ayurvedic and fitness sources can merge disagreeing advice into one confident answer. Paradigm-aware retrieval over a 710-chunk provenance-tagged corpus lifts conflict F1 from 45.8 to 51.7 — reported honestly as not yet significant.',
+    arxiv: 'https://arxiv.org/abs/2612.01547',
+  },
+  {
+    title: 'Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop',
+    authors: 'T. Sah, D. Sah, H. Jain, T. Sah, S. Pradhan',
+    venue: 'arXiv preprint arXiv:2611.39968',
+    year: '2026',
+    status: 'preprint',
+    summary:
+      'Across 75 self-improvement loops and 445K τ-bench conversations, only compute routers generalize. Measure-then-revise repairs over-budget routers instead of discarding them: budget violations drop from 38/72 to 2/72 and held-out gains average 11.6 pp.',
+    arxiv: 'https://arxiv.org/abs/2611.39968',
+  },
   {
     title: 'Admission Control for LLM Inference Serving: A Systematic Review',
     authors: 'H. Jain, T. Sah, T. Sah, P. Khatri, D. Sah',
@@ -371,6 +402,8 @@ export type Project = {
   art: 'stream' | 'graph' | 'latency' | 'gate' | 'wave';
   /** real project banner/logo under /public/projects — overrides `art` */
   image?: string;
+  /** child tools shown as links on the card */
+  parts?: { name: string; href: string; note: string }[];
 };
 
 export const projects: Project[] = [
@@ -391,6 +424,20 @@ export const projects: Project[] = [
     accent: 'from-sky-500 to-cyan-400',
     art: 'graph',
     image: '/projects/agentship.png',
+  },
+  {
+    name: 'rd0 — review debt, to zero',
+    tagline: 'Three CPU-only checks for coding-agent PRs that leave one comment before a human opens the diff. No LLM, no API key, MIT.',
+    link: 'https://rd0.netlify.app/',
+    tag: 'Agent tooling',
+    accent: 'from-teal-400 to-green-500',
+    art: 'gate',
+    image: '/projects/rd0.svg',
+    parts: [
+      { name: 'Jinx', href: 'https://rd0-jinx.netlify.app/', note: 'duplicate PRs' },
+      { name: 'Trellis', href: 'https://github.com/ReviewDebtZero/rd0-trellis', note: 'AGENTS.md rules' },
+      { name: 'Fence', href: 'https://github.com/ReviewDebtZero/rd0-fence', note: 'out-of-scope changes' },
+    ],
   },
   {
     name: 'AdmitPerf',
@@ -480,7 +527,7 @@ export type Highlight = {
 
 export const highlights: Highlight[] = [
   { value: '6', label: 'Talks & guest lectures' },
-  { value: '6', label: 'Papers & pre-prints' },
+  { value: String(papers.length), label: 'Papers & pre-prints' },
   { value: '5+', label: 'Hackathons judged' },
   { value: '10+', label: 'Manuscripts & papers reviewed' },
   { value: '300+', label: 'Professionals mentored' },
