@@ -13,7 +13,7 @@ const FEED = 'https://harshuljain.substack.com/feed';
 
 export async function fetchPosts(limit = 6): Promise<Post[]> {
   try {
-    const res = await fetch(FEED, { headers: { 'User-Agent': 'harshuljain.me/1.0' } });
+    const res = await fetch(FEED, { headers: { 'User-Agent': 'harshuljain.com/1.0' } });
     if (!res.ok) return [];
     const xml = await res.text();
     const parser = new XMLParser({ ignoreAttributes: false });

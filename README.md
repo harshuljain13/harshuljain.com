@@ -1,4 +1,4 @@
-# harshuljain.me
+# harshuljain.com
 
 Personal site. Astro + Tailwind + Substack RSS at build time.
 
@@ -27,5 +27,5 @@ npm run build
 ## Deploy (Netlify)
 
 1. Netlify → Add new site → Import from GitHub → pick this repo. `netlify.toml` sets the build command, publish dir, and Node version.
-2. Domain management → add `harshuljain.me` and follow the DNS instructions (Netlify DNS or an `A`/`CNAME` record at your registrar). HTTPS is automatic.
+2. Domain management → add `harshuljain.com`. DNS is on Cloudflare: add `CNAME @ → harshuljain13.netlify.app` and `CNAME www → harshuljain13.netlify.app`, both "DNS only" (grey cloud), so Netlify can issue the certificate. HTTPS is automatic.
 3. Substack posts are fetched at build time. To keep them fresh, create a build hook (Site configuration → Build & deploy → Build hooks) and save its URL as the `NETLIFY_BUILD_HOOK` repository secret. `.github/workflows/rebuild.yml` then triggers a rebuild daily.
