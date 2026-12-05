@@ -262,7 +262,7 @@ const footerLinks = profileLinks.filter(l => ['GitHub', 'Google Scholar', 'Subst
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
       {projects.map(proj => (
         <div class="card group relative fade-up !p-0 overflow-hidden">
-          <a href={proj.link ?? '#'} target={proj.link ? '_blank' : undefined} rel="noopener" class="absolute inset-0 z-[1]" aria-label={proj.name}></a>
+          <a href={proj.link ?? '#'} target={proj.link ? '_blank' : undefined} rel="noopener" class="absolute inset-0 z-[1] rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" aria-label={proj.name}></a>
           <div class="project-art relative h-32 border-b border-line bg-elevated text-fg overflow-hidden">
             {proj.image ? (
               <img
