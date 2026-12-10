@@ -96,6 +96,8 @@ export type Talk = {
   brandFg: 'light' | 'dark';
   /** YouTube video ID — '' until the recording is published */
   youtubeId?: string;
+  /** The video still already shows the event logo, so the card skips its logo overlay. */
+  stillHasLogo?: boolean;
   /** Second the embed starts at (skips intros). */
   start?: number;
   /** 2–3 line teaser shown on the landing-page card. */
@@ -242,8 +244,8 @@ Attendees leave with a concrete defense architecture, the false-positive tradeof
   },
   {
     slug: 'odsc-west-sf-serving-llms-efficiently',
-    venue: 'ODSC West SF',
-    title: 'Serving LLMs Efficiently',
+    venue: 'ODSC AI West 2026',
+    title: 'Serving LLMs Efficiently: A Hands-On Journey from Single-GPU Basics to Distributed Inference',
     date: '2026',
     kind: 'workshop',
     location: 'San Francisco',
@@ -251,9 +253,19 @@ Attendees leave with a concrete defense architecture, the false-positive tradeof
     brandBg: '#0E1B2A',
     brandFg: 'light',
     tile: 'from-emerald-500 to-teal-400',
-    youtubeId: '', // recording TBD
-    description: '',
-    hashtags: ['LLMInference', 'LLMServing', 'GPUEfficiency'],
+    youtubeId: 'zS014DrYC0k',
+    stillHasLogo: true,
+    withSpeakers: ['Tanmay Sah'],
+    summary:
+      'A two-hour hands-on training on making LLMs faster without adding GPUs: memory bandwidth, KV cache and quantization on one GPU, then prefill/decode disaggregation, NVIDIA Dynamo, llm-d and Kubernetes at cluster scale.',
+    description: `Why is LLM inference so expensive, and how do you make large language models run faster without simply adding more GPUs?
+
+This hands-on training breaks down the engineering behind efficient LLM serving, from single-GPU optimization to distributed inference at scale. It covers GPU memory bandwidth, KV cache optimization, quantization, and practical techniques for cutting inference latency and cost with vLLM and SGLang.
+
+Through guided demos, it then explains how distributed inference works: prefill/decode disaggregation, NVIDIA Dynamo, llm-d and Kubernetes.
+
+Attendees leave knowing how to estimate GPU requirements, reduce serving costs, and scale inference from a single GPU to a production cluster.`,
+    hashtags: ['LLMInference', 'LLMServing', 'vLLM', 'DistributedInference', 'Kubernetes'],
   },
   {
     slug: 'nyu-agentic-ai-rag',
