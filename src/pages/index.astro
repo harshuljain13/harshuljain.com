@@ -232,7 +232,7 @@ const footerLinks = profileLinks.filter(l => ['GitHub', 'Google Scholar', 'Subst
     <div class="mt-14 fade-up">
       <h3 class="text-[17px] font-semibold mb-1.5">Peer review &amp; program committees</h3>
       <p class="text-[13px] text-muted mb-5">Reviewing for ML and trustworthy-AI venues.</p>
-      <div class="grid md:grid-cols-3 gap-4">
+      <div class="grid md:grid-cols-2 gap-4">
         {reviewing.map(r => (
           <a href={r.href} target="_blank" rel="noopener" class="card group block !p-5">
             <span class="chip chip-accent mb-3">{r.role}</span>

@@ -541,6 +541,14 @@ export const reviewing: ReviewRole[] = [
     note: 'Double-blind review of research on secure, resilient, and responsible AI systems.',
     href: 'https://eigtrust.acm.org/trust2027/',
   },
+  {
+    role: 'Reviewer',
+    venue: 'TheWebConf 2027 · HCRS Workshop',
+    name: '3rd Workshop on Human-Centered Recommender Systems',
+    when: 'May 10–11, 2027 · Dublin, Ireland',
+    note: 'Agency, alignment, and long-term human value in agent-mediated recommender systems.',
+    href: 'https://hcrs2027.github.io/',
+  },
 ];
 
 export type Article = {
