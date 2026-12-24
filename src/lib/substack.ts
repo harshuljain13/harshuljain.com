@@ -1,17 +1,11 @@
 import { XMLParser } from 'fast-xml-parser';
+import type { Article } from '../data/content';
 
-export type Post = {
-  title: string;
-  url: string;
-  date: string;
-  dek: string;
-  /** cover image pulled from the RSS enclosure or post body */
-  image?: string;
-};
+export type Post = Article;
 
 const FEED = 'https://harshuljain.substack.com/feed';
 
-export async function fetchPosts(limit = 6): Promise<Post[]> {
+export async function fetchPosts(limit = 6): Promise<Article[]> {
   try {
     const res = await fetch(FEED, { headers: { 'User-Agent': 'harshuljain.com/1.0' } });
     if (!res.ok) return [];
@@ -25,6 +19,7 @@ export async function fetchPosts(limit = 6): Promise<Post[]> {
       url: String(item.link ?? '').trim(),
       date: String(item.pubDate ?? '').trim(),
       dek: stripHtml(String(item.description ?? '')).slice(0, 180),
+      venue: 'Substack',
       image: extractImage(item),
     }));
   } catch {
@@ -48,5 +43,5 @@ function stripHtml(s: string): string {
 export function formatDate(d: string): string {
   const date = new Date(d);
   if (isNaN(date.getTime())) return d;
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }

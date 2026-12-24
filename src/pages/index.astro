@@ -4,10 +4,13 @@ import Navbar from '../components/Navbar.astro';
 import TalkGrid from '../components/TalkGrid.astro';
 import Logo from '../components/Logo.astro';
 import ProjectArt from '../components/ProjectArt.astro';
-import { profile, talks, papers, projects, highlights, workAreas, impact, mentoring, reviewing, elsewhere, profileLinks } from '../data/content';
+import { profile, talks, papers, projects, articles, highlights, workAreas, impact, mentoring, reviewing, elsewhere, profileLinks } from '../data/content';
 import { fetchPosts, formatDate } from '../lib/substack';
 
-const posts = await fetchPosts(4);
+const substackPosts = await fetchPosts(6);
+const allArticles = [...articles, ...substackPosts]
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  .slice(0, 6);
 
 const statusLabel: Record<string, string> = {
   published: 'Published',
@@ -46,7 +49,7 @@ const footerLinks = profileLinks.filter(l => ['GitHub', 'Google Scholar', 'Subst
               LLM Inference Handbook
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href={profile.links.substack} target="_blank" rel="noopener" class="btn-ghost">Read the Substack</a>
+            <a href="#articles" class="btn-ghost">Read articles</a>
           </div>
 
           <div class="flex flex-wrap items-center gap-x-8 gap-y-3 mb-9 fade-up">
@@ -301,27 +304,27 @@ const footerLinks = profileLinks.filter(l => ['GitHub', 'Google Scholar', 'Subst
   </div>
   </section>
 
-  {/* ---------------- WRITING ---------------- */}
-  <section id="writing" class="section !pt-0">
+  {/* ---------------- ARTICLES ---------------- */}
+  <section id="articles" class="section !pt-0">
     <div class="flex items-end justify-between gap-6 mb-12">
       <div class="fade-up">
         <p class="eyebrow"><span class="opacity-50">06</span> Writing</p>
-        <h2 class="section-title !mb-3">Essays</h2>
-        <p class="text-[15px] text-muted">On inference, agents, and engineering craft.</p>
+        <h2 class="section-title !mb-3">Articles</h2>
+        <p class="text-[15px] text-muted">On inference, agents, and engineering craft — across publications and Substack.</p>
       </div>
       <a href={profile.links.substack} target="_blank" rel="noopener" class="btn-ghost shrink-0 hidden sm:inline-flex fade-up">
-        All on Substack
+        More on Substack
       </a>
     </div>
 
-    {posts.length === 0 ? (
+    {allArticles.length === 0 ? (
       <p class="text-sm text-muted fade-up">
-        Essays mirror from Substack at build time.
+        Articles mirror from Substack at build time.
         <a href={profile.links.substack} target="_blank" rel="noopener" class="text-accent"> Visit Substack</a>.
       </p>
     ) : (
       <div class="grid md:grid-cols-2 gap-4">
-        {posts.map(post => (
+        {allArticles.map(post => (
           <a href={post.url} target="_blank" rel="noopener" class="card group block fade-up !p-0 overflow-hidden">
             <div class="relative aspect-[16/9] overflow-hidden border-b border-line bg-elevated">
               {post.image ? (
@@ -331,19 +334,34 @@ const footerLinks = profileLinks.filter(l => ['GitHub', 'Google Scholar', 'Subst
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                 />
+              ) : post.logo ? (
+                <div
+                  class="absolute inset-0 flex items-center justify-center px-8"
+                  style={post.brandBg ? `background:${post.brandBg}` : undefined}
+                >
+                  <Logo src={post.logo} class="logo-lg" onDark={post.brandFg === 'light'} onLight={post.brandFg === 'dark'} />
+                </div>
               ) : (
                 <div class="absolute inset-0 flex items-center justify-center">
                   <div class="absolute inset-0 opacity-[0.07]"
                        style="background-image:linear-gradient(rgb(var(--fg)) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--fg)) 1px,transparent 1px);background-size:26px 26px"></div>
-                  <span class="relative text-[13px] font-mono text-muted">Substack</span>
+                  <span class="relative text-[13px] font-mono text-muted">{post.venue}</span>
                 </div>
               )}
               <div class="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent"></div>
             </div>
             <div class="p-5">
-              <p class="text-[11px] font-mono text-muted mb-2">{formatDate(post.date)}</p>
+              <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <span class={post.venue === 'Substack' ? 'chip' : 'chip chip-accent'}>
+                  {post.venue}
+                </span>
+                <span class="text-[11px] font-mono text-muted">{formatDate(post.date)}</span>
+              </div>
               <p class="text-[15px] font-semibold leading-snug group-hover:text-accent transition-colors">{post.title}</p>
               {post.dek && <p class="text-[13px] text-muted leading-relaxed mt-2 line-clamp-2">{post.dek}</p>}
+              {post.coauthors?.length ? (
+                <p class="text-[12px] text-muted/80 mt-2">with {post.coauthors.join(', ')}</p>
+              ) : null}
             </div>
           </a>
         ))}

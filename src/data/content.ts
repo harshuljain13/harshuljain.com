@@ -307,6 +307,16 @@ export type Paper = {
  */
 export const papers: Paper[] = [
   {
+    title: 'Jinx: Explainable Duplicate Warnings for Pull Requests from Coding Agents',
+    authors: 'H. Jain, S. Yergattikar, T. Sah, P. Khatri',
+    venue: 'arXiv preprint arXiv:2612.07624',
+    year: '2026',
+    status: 'preprint',
+    summary:
+      'A CPU-only GitHub Action and CLI that strips agent PR boilerplate, combines text, code and link signals, and posts plain-language duplicate warnings. On 341 maintainer-labelled duplicates across 8 large repos, it ranks the true duplicate first 72% of the time and in the top five 92%, with fewer false alarms on agent PRs than existing bots (1.9% vs 4.5–5.5%).',
+    arxiv: 'https://arxiv.org/abs/2612.07624',
+  },
+  {
     title: 'EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability',
     authors: 'D. Sah, T. Sah, H. Jain, T. Sah, S. Pradhan',
     venue: 'arXiv preprint arXiv:2612.01881',
@@ -354,6 +364,7 @@ export const papers: Paper[] = [
     venue: 'arXiv preprint arXiv:2610.36915',
     year: '2026',
     status: 'preprint',
+    cites: 1,
     summary:
       'A retrieve-type-resolve spine for knowledge conflicts in RAG, with a learned typing head that matches or beats flat LLM deciders at a fraction of the cost.',
     arxiv: 'https://arxiv.org/abs/2610.36915',
@@ -364,7 +375,7 @@ export const papers: Paper[] = [
     venue: 'arXiv preprint arXiv:2610.05622',
     year: '2026',
     status: 'preprint',
-    cites: 3,
+    cites: 7,
     summary:
       'A benchmark that isolates whether an agent can complete a task exactly once under transport faults — recovery capability measured separately from raw task competence.',
     arxiv: 'https://arxiv.org/abs/2610.05622',
@@ -375,7 +386,7 @@ export const papers: Paper[] = [
     venue: 'arXiv preprint arXiv:2608.28363',
     year: '2026',
     status: 'preprint',
-    cites: 4,
+    cites: 6,
     summary:
       'A recoverability layer for agents that mutate external state: pre-state witnesses, duplicate-retry suppression, and selective rollback that spares newer valid work.',
     arxiv: 'https://arxiv.org/abs/2608.28363',
@@ -529,6 +540,44 @@ export const reviewing: ReviewRole[] = [
     when: 'Mar 7–9, 2027 · Washington, DC (hybrid)',
     note: 'Double-blind review of research on secure, resilient, and responsible AI systems.',
     href: 'https://eigtrust.acm.org/trust2027/',
+  },
+];
+
+export type Article = {
+  title: string;
+  url: string;
+  /** ISO date (YYYY-MM-DD) or RFC 2822 date string for sorting and display */
+  date: string;
+  dek: string;
+  /** Publication or platform name (e.g. 'OpenDataScience', 'Substack') */
+  venue: string;
+  /** Optional co-authors */
+  coauthors?: string[];
+  /** Cover image URL or path under /public */
+  image?: string;
+  /** Venue logo under /public/logos used when no cover image is set */
+  logo?: string;
+  /** Banner background colour when rendering `logo` */
+  brandBg?: string;
+  /** Whether `brandBg` is dark ('light' logo) or light ('dark' logo) */
+  brandFg?: 'light' | 'dark';
+};
+
+/**
+ * Curated articles published on external venues.
+ * Merged with build-time Substack RSS posts in the Articles section, newest first.
+ */
+export const articles: Article[] = [
+  {
+    title: 'The LLM Serving Failure Modes Your Engine Metrics Cannot See',
+    url: 'https://opendatascience.com/llm-serving-failure-modes-engine-metrics/',
+    date: '2026-09-11',
+    dek: 'How well-behaved autoscalers and prefix-cache-aware routers can starve cold pods in a failure loop, and why production LLM serving failures hide between layers.',
+    venue: 'OpenDataScience',
+    coauthors: ['Tanmay Sah'],
+    logo: '/logos/odsc.png',
+    brandBg: '#0E1B2A',
+    brandFg: 'light',
   },
 ];
 

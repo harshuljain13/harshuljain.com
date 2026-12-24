@@ -197,8 +197,8 @@
    ship real brand fills (KubeCon purple, AI Context blue) keep them. */
 .logo-on-dark { color: #fff; }
 .logo-on-light { color: #0A0A0A; }
-.logo-on-dark .logo-raster img { filter: none !important; }
-.logo-on-light .logo-raster img { filter: brightness(0.12) !important; }
+.logo-on-dark.logo-raster img { filter: none !important; }
+.logo-on-light.logo-raster img { filter: brightness(0.12) !important; }
 /* Topmate etc. already ship full-colour marks — never filter those. */
 .logo-raw img { filter: none !important; }
 
