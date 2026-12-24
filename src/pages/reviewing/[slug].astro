@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import { reviewing, profile } from '../../data/content';
+
+export function getStaticPaths() {
+  return reviewing.map(item => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const related = reviewing.filter(r => r.slug !== item.slug);
+---
+
+<BaseLayout
+  title={`${item.role} — ${item.venue} | Harshul Jain`}
+  description={`${item.role} for ${item.name} (${item.venue}). ${item.note}`}
+>
+  <Navbar />
+
+  <article class="container-wide py-14 md:py-20">
+    <a href="/#reviewing" class="inline-flex items-center gap-2 text-[13px] text-muted hover:text-accent transition-colors mb-10">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All peer review
+    </a>
+
+    {/* header */}
+    <header class="max-w-3xl mb-12">
+      <div class="flex flex-wrap items-center gap-2.5 mb-5">
+        <span class="chip chip-accent">{item.role}</span>
+        <span class="text-[12px] font-mono text-muted">{item.venue} · {item.when}</span>
+      </div>
+
+      <h1 class="text-3xl md:text-[2.6rem] leading-[1.1] font-semibold tracking-tightest mb-5">
+        {item.name}
+      </h1>
+
+      <span class="rule in-view mb-6"></span>
+
+      <p class="text-[14px] text-muted">
+        Service by <span class="text-fg">{profile.name}</span> · {item.organizer}
+      </p>
+    </header>
+
+    {/* main + sidebar */}
+    <div class="grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-start">
+      <div class="max-w-2xl space-y-10">
+        <section>
+          <h2 class="text-sm font-mono uppercase tracking-[0.18em] text-muted mb-4">About the venue</h2>
+          <p class="text-[15px] leading-[1.8] text-muted">{item.about}</p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-mono uppercase tracking-[0.18em] text-muted mb-4">Impact &amp; significance</h2>
+          <p class="text-[15px] leading-[1.8] text-muted">{item.impact}</p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-mono uppercase tracking-[0.18em] text-muted mb-4">Reviewing scope</h2>
+          <ul class="space-y-3 text-[15px] leading-[1.7] text-muted">
+            {item.responsibilities.map(line => (
+              <li class="flex items-start gap-3">
+                <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {item.topics.length > 0 && (
+          <div class="flex flex-wrap gap-2 pt-8 border-t border-line">
+            {item.topics.map(topic => <span class="chip normal-case">{topic}</span>)}
+          </div>
+        )}
+      </div>
+
+      {/* sidebar */}
+      <aside class="md:w-64 shrink-0 space-y-6">
+        <div class="card !p-5">
+          <dl class="space-y-3.5 text-[13px]">
+            <div>
+              <dt class="text-muted text-[11px] font-mono uppercase tracking-wider mb-0.5">Role</dt>
+              <dd>{item.role}</dd>
+            </div>
+            <div>
+              <dt class="text-muted text-[11px] font-mono uppercase tracking-wider mb-0.5">Venue</dt>
+              <dd>{item.venue}</dd>
+            </div>
+            <div>
+              <dt class="text-muted text-[11px] font-mono uppercase tracking-wider mb-0.5">Category</dt>
+              <dd>{item.kind}</dd>
+            </div>
+            <div>
+              <dt class="text-muted text-[11px] font-mono uppercase tracking-wider mb-0.5">Organizer</dt>
+              <dd>{item.organizer}</dd>
+            </div>
+            <div>
+              <dt class="text-muted text-[11px] font-mono uppercase tracking-wider mb-0.5">Location</dt>
+              <dd>{item.location}</dd>
+            </div>
+            <div>
+              <dt class="text-muted text-[11px] font-mono uppercase tracking-wider mb-0.5">Review process</dt>
+              <dd>{item.reviewFormat}</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col gap-2 mt-6">
+            <a href={item.href} target="_blank" rel="noopener" class="btn-ghost !px-4 !py-2 justify-center text-[13px]">
+              Official website ↗
+            </a>
+            {item.openreviewUrl && (
+              <a href={item.openreviewUrl} target="_blank" rel="noopener" class="btn-ghost !px-4 !py-2 justify-center text-[13px]">
+                OpenReview venue ↗
+              </a>
+            )}
+            <a href={profile.links.openreview} target="_blank" rel="noopener" class="btn-ghost !px-4 !py-2 justify-center text-[13px]">
+              OpenReview profile ↗
+            </a>
+          </div>
+        </div>
+
+        <a href="/#connect" class="btn-primary w-full justify-center !py-2.5 text-[13px]">
+          Invite to review / PC
+        </a>
+      </aside>
+    </div>
+
+    {/* related */}
+    {related.length > 0 && (
+      <section class="mt-20 pt-12 border-t border-line">
+        <h2 class="text-sm font-mono uppercase tracking-[0.18em] text-muted mb-7">More peer review</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+          {related.map(r => (
+            <a href={`/reviewing/${r.slug}`} class="card group block !p-5">
+              <span class="chip chip-accent mb-3">{r.role}</span>
+              <p class="text-[11px] font-mono text-accent mb-1.5">{r.venue}</p>
+              <p class="text-[14px] font-semibold leading-snug group-hover:text-accent transition-colors">{r.name}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <footer class="border-t border-line">
+    <div class="container-wide py-10 flex items-center justify-between gap-5">
+      <p class="font-semibold tracking-tightest">Harshul Jain</p>
+      <a href="/" class="text-[13px] text-muted hover:text-accent transition-colors">harshuljain.com</a>
+    </div>
+  </footer>
+</BaseLayout>

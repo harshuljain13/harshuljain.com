@@ -505,49 +505,132 @@ export const mentoring = [
 ];
 
 export type ReviewRole = {
+  /** URL slug — detail page lives at /reviewing/<slug> */
+  slug: string;
   role: string;
   venue: string;
   /** Full name of the conference or workshop. */
   name: string;
+  /** Sponsoring body or parent conference. */
+  organizer: string;
+  /** Venue category label for the detail sidebar. */
+  kind: string;
   /** Edition dates and location. */
   when: string;
+  /** Location string for the detail sidebar. */
+  location: string;
+  /** Review process / platform. */
+  reviewFormat: string;
+  /** Short summary shown on the homepage card. */
   note: string;
+  /** Official conference or workshop website. */
   href: string;
+  /** Optional OpenReview group URL for the venue. */
+  openreviewUrl?: string;
+  /** Overview of the conference or workshop. */
+  about: string;
+  /** Significance, selectivity, and community impact of the venue. */
+  impact: string;
+  /** Concrete reviewing scope and responsibilities. */
+  responsibilities: string[];
+  /** Technical themes covered by the venue. */
+  topics: string[];
 };
 
 /** Program-committee and reviewing service. */
 export const reviewing: ReviewRole[] = [
   {
+    slug: 'neurips-2026-ethics-reviewer',
     role: 'Ethics Reviewer',
     venue: 'NeurIPS 2026',
     name: '40th Conference on Neural Information Processing Systems',
+    organizer: 'NeurIPS Foundation',
+    kind: 'Flagship ML Conference',
     when: 'Dec 6–13, 2026 · Sydney, with Atlanta & Paris satellites',
+    location: 'Sydney (Main) · Atlanta & Paris (Satellites)',
+    reviewFormat: 'Second-round ethics review · OpenReview',
     note: 'Second-round reviews of papers flagged for ethical risk, assessed against the NeurIPS Code of Ethics.',
     href: 'https://neurips.cc/Conferences/2026',
+    about:
+      'Founded in 1987, NeurIPS is the flagship annual interdisciplinary conference in artificial intelligence and machine learning. Its 40th edition convenes researchers and practitioners across a main venue in Sydney alongside satellite hubs in Atlanta and Paris, spanning main-track papers, datasets and benchmarks, position papers, tutorials, and topical workshops.',
+    impact:
+      'NeurIPS sets research norms and publication standards for the global ML community. Dedicated ethics review serves as a final safeguard on papers flagged during technical review, ensuring high-visibility work discloses societal risks, dual-use concerns, privacy or consent issues, and mitigation boundaries before publication.',
+    responsibilities: [
+      'Conduct second-round ethics evaluations of manuscripts flagged by technical reviewers or area chairs.',
+      'Assess submissions against the NeurIPS Code of Ethics across data provenance, human subjects, safety, and downstream misuse.',
+      'Recommend concrete mitigations, ethics statements, or conditional revisions to program and ethics chairs.',
+    ],
+    topics: ['AI Ethics', 'Dual-Use Risk', 'Data Provenance', 'Safety & Harm Mitigation', 'Responsible ML'],
   },
   {
+    slug: 'icml-2026-scale-workshop',
     role: 'Reviewer',
     venue: 'ICML 2026 · SCALE Workshop',
     name: 'Scalable Learning and Optimization for Efficient Multimodal AI Agents',
+    organizer: 'ICML 2026',
+    kind: 'ICML Workshop',
     when: 'Jul 10, 2026 · COEX, Seoul',
+    location: 'COEX Convention Center, Seoul, South Korea',
+    reviewFormat: 'Peer review · Workshop track',
     note: 'Agentic memory, efficient agent systems on heterogeneous hardware, test-time scaling, and agent benchmarks.',
     href: 'https://scale-icml-2026.github.io/',
+    about:
+      'Held at ICML 2026 in Seoul, the SCALE Workshop focuses on making multimodal AI agents practical and reliable at scale. It brings together researchers working on algorithmic reasoning, memory-driven context management, test-time training and scaling, and deployment across heterogeneous AI hardware from AI PCs and robotics to autonomous software and web agents.',
+    impact:
+      'As agentic workflows move into high-stakes computing platforms, performance and cost are increasingly governed by memory, context orchestration, and hardware efficiency rather than base model size alone. SCALE bridges ML algorithms and systems optimization at one of the premier international ML venues.',
+    responsibilities: [
+      'Review submissions on multimodal agentic memory, context understanding, and long-horizon planning.',
+      'Evaluate systems and efficiency claims across compute- and memory-constrained heterogeneous hardware.',
+      'Provide constructive technical feedback on experimental rigor, ablations, and reproducibility.',
+    ],
+    topics: ['Agentic Memory', 'Efficient AI Systems', 'Test-Time Scaling', 'Multimodal Agents', 'Heterogeneous Hardware'],
   },
   {
+    slug: 'acm-trust-2027',
     role: 'Reviewer',
     venue: 'ACM TRUST 2027',
     name: 'ACM Conference on Trustworthy and Responsible AI and Computing Systems',
+    organizer: 'ACM EIGTRUST',
+    kind: 'ACM Conference',
     when: 'Mar 7–9, 2027 · Washington, DC (hybrid)',
+    location: 'Washington, DC · Hybrid (In-Person & Virtual)',
+    reviewFormat: 'Double-blind peer review · Microsoft CMT',
     note: 'Double-blind review of research on secure, resilient, and responsible AI systems.',
     href: 'https://eigtrust.acm.org/trust2027/',
+    about:
+      'ACM TRUST 2027 convenes researchers, practitioners, system builders, educators, and policymakers to advance secure, resilient, explainable, fair, and responsible AI and computing systems. Its technical program spans six flagship symposia, thirty Emerging Area tracks, tutorials, workshops, and an Education Symposium.',
+    impact:
+      'AI systems increasingly govern consequential decisions in healthcare, cybersecurity, public services, and critical infrastructure. TRUST provides a focused ACM venue dedicated to methods, benchmarks, verifiable systems, and governance frameworks that make deployed AI auditable and dependable.',
+    responsibilities: [
+      'Perform double-blind technical reviews for research papers on trustworthy and responsible AI systems.',
+      'Evaluate security, resilience, explainability, fairness, and empirical validation in deployment-relevant settings.',
+      'Help maintain technical rigor and real-world relevance across submissions.',
+    ],
+    topics: ['Trustworthy AI', 'System Security & Resilience', 'Explainability', 'Fairness & Auditing', 'AI Governance'],
   },
   {
+    slug: 'thewebconf-2027-hcrs-workshop',
     role: 'Reviewer',
     venue: 'TheWebConf 2027 · HCRS Workshop',
     name: '3rd Workshop on Human-Centered Recommender Systems',
+    organizer: 'ACM The Web Conference 2027',
+    kind: 'WebConf Workshop',
     when: 'May 10–11, 2027 · Dublin, Ireland',
+    location: 'Dublin, Ireland',
+    reviewFormat: 'Single-blind peer review · OpenReview',
     note: 'Agency, alignment, and long-term human value in agent-mediated recommender systems.',
     href: 'https://hcrs2027.github.io/',
+    openreviewUrl: 'https://openreview.net/group?id=ACM.org%2FTheWebConf%2F2027%2FWorkshop%2FHCRS',
+    about:
+      'Accepted as an in-person workshop at ACM The Web Conference 2027 (WWW) in Dublin, the 3rd Workshop on Human-Centered Recommender Systems (HCRS) provides an interdisciplinary forum across recommender systems, HCI, information retrieval, AI safety, and social computing. It centers on keeping agent-mediated recommendation accountable to users, creators, and communities.',
+    impact:
+      'Recommender systems shape what billions of people discover and choose online, and generative agents are turning recommendation into an ongoing multi-step relationship across memory, tools, and platforms. HCRS publishes accepted original papers in The Web Conference Companion Proceedings in the ACM Digital Library, advancing evaluation and governance around human agency and alignment.',
+    responsibilities: [
+      'Review original research, empirical, position, and demo submissions on human-centered and agent-mediated recommendation.',
+      'Assess user agency, preference control, alignment with human intentions, and long-term evaluation methodologies.',
+      'Deliver actionable feedback via OpenReview to guide selection for the ACM Companion Proceedings.',
+    ],
+    topics: ['Recommender Systems', 'Human Agency', 'Alignment', 'Information Retrieval', 'Responsible AI'],
   },
 ];
 

@@ -229,17 +229,21 @@ const footerLinks = profileLinks.filter(l => ['GitHub', 'Google Scholar', 'Subst
     </div>
 
     {/* peer review */}
-    <div class="mt-14 fade-up">
+    <div id="reviewing" class="mt-14 scroll-mt-24 fade-up">
       <h3 class="text-[17px] font-semibold mb-1.5">Peer review &amp; program committees</h3>
-      <p class="text-[13px] text-muted mb-5">Reviewing for ML and trustworthy-AI venues.</p>
+      <p class="text-[13px] text-muted mb-5">Reviewing for ML, recommender-systems, and trustworthy-AI venues — open a card for venue details and scope.</p>
       <div class="grid md:grid-cols-2 gap-4">
         {reviewing.map(r => (
-          <a href={r.href} target="_blank" rel="noopener" class="card group block !p-5">
-            <span class="chip chip-accent mb-3">{r.role}</span>
+          <a href={`/reviewing/${r.slug}`} class="card group flex flex-col !p-5">
+            <span class="chip chip-accent self-start mb-3">{r.role}</span>
             <p class="text-[15px] font-semibold leading-snug mb-1 group-hover:text-accent transition-colors">{r.venue}</p>
             <p class="text-[12px] text-muted leading-snug mb-2">{r.name}</p>
             <p class="text-[11px] font-mono text-muted mb-3">{r.when}</p>
-            <p class="text-[13px] text-muted leading-relaxed">{r.note}</p>
+            <p class="text-[13px] text-muted leading-relaxed mb-4">{r.note}</p>
+            <span class="mt-auto inline-flex items-center gap-1.5 text-[13px] font-medium text-accent">
+              Venue &amp; scope
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
           </a>
         ))}
       </div>
