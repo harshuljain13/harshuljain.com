@@ -268,6 +268,34 @@ Attendees leave knowing how to estimate GPU requirements, reduce serving costs, 
     hashtags: ['LLMInference', 'LLMServing', 'vLLM', 'DistributedInference', 'Kubernetes'],
   },
   {
+    slug: 'nyu-llm-inference-basics-to-advanced',
+    venue: 'NYU',
+    title: 'LLM Inference: From Basics to Advanced',
+    date: '2026',
+    kind: 'guest-lecture',
+    location: 'New York',
+    logo: '/logos/nyu.svg',
+    brandBg: '#57068C',
+    brandFg: 'light',
+    tile: 'from-violet-500 to-purple-500',
+    withSpeakers: ['Parv Khatri'],
+    summary:
+      'A 100-minute NYU guest lecture (Lecture 2: Run the Agent on Your Own GPU) covering GPU memory and KV cache basics, model and engine optimizations, full-stack serving from gateway to multi-GPU nodes, and a live self-hosted Agentic RAG demo.',
+    description: `Follow-up to Lecture 1 (Agentic AI + RAG): opening the black box of the model calls inside an agentic workflow and serving the model on your own GPU.
+
+Structured across four modules plus a live demo:
+1. Basics of inference — where GPU memory and time go across weights, KV cache, and prefill vs. decode.
+2. Model optimizations — shrinking KV memory with FP8 quantization and architecture choices without losing quality.
+3. Engine optimizations — continuous batching, block tables, CUDA graph replay, and scheduling inside vLLM.
+4. Full-stack inference — from AI gateway to multi-GPU NVLink/InfiniBand clusters, observability, and diagnosing production bottlenecks like thermal throttling.
+5. Demo — running Lecture 1's Agentic RAG pipeline end to end on a self-hosted GPU.`,
+    resources: [
+      { label: 'Lecture slides & materials (Google Drive)', href: 'https://drive.google.com/drive/folders/1lL5gDhijI66AY4eyednIBZCNrNdao7Eh?usp=drive_link' },
+      { label: 'LLM Inference at Scale — companion handbook', href: 'https://github.com/harshuljain13/llm-inference-at-scale' },
+    ],
+    hashtags: ['LLMInference', 'GPU', 'vLLM', 'KVCache', 'AgenticRAG', 'Teaching'],
+  },
+  {
     slug: 'nyu-agentic-ai-rag',
     venue: 'NYU',
     title: 'Agentic AI + RAG',
@@ -678,7 +706,7 @@ export type Highlight = {
 };
 
 export const highlights: Highlight[] = [
-  { value: '6', label: 'Talks & guest lectures' },
+  { value: String(talks.length), label: 'Talks & guest lectures' },
   { value: String(papers.length), label: 'Papers & pre-prints' },
   { value: '5+', label: 'Hackathons judged' },
   { value: '10+', label: 'Manuscripts & papers reviewed' },
