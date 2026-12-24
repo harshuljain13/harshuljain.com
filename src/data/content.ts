@@ -555,6 +555,8 @@ export type ReviewRole = {
   href: string;
   /** Optional OpenReview group URL for the venue. */
   openreviewUrl?: string;
+  /** Optional Sessionize event / CfP URL for the venue. */
+  sessionizeUrl?: string;
   /** Overview of the conference or workshop. */
   about: string;
   /** Significance, selectivity, and community impact of the venue. */
@@ -659,6 +661,30 @@ export const reviewing: ReviewRole[] = [
       'Deliver actionable feedback via OpenReview to guide selection for the ACM Companion Proceedings.',
     ],
     topics: ['Recommender Systems', 'Human Agency', 'Alignment', 'Information Retrieval', 'Responsible AI'],
+  },
+  {
+    slug: 'containerdays-ai-context-new-york-2027',
+    role: 'Artifact Evaluator',
+    venue: 'ContainerDays & AI Context NY 2027',
+    name: 'ContainerDays & AI Context New York — Cloud-Native & Agentic AI',
+    organizer: 'ContainerDays & AI Context Series',
+    kind: 'Cloud-Native & Agentic AI Conference',
+    when: 'Mar 16, 2027 · New York, NY',
+    location: 'New York, NY, United States',
+    reviewFormat: 'Artifact evaluation & session review · Sessionize',
+    note: 'Evaluating practitioner artifacts, technical talks, and production AI/cloud-native proposals on Sessionize.',
+    href: 'https://www.containerdays.co/e/ai-context-new-york',
+    sessionizeUrl: 'https://sessionize.com/ai-context-ny-co/',
+    about:
+      'Co-locating ContainerDays New York and AI Context New York under one roof on March 16, 2027, the event brings together cloud-native and platform engineers, protocol builders, SREs, and enterprise teams deploying agentic AI in production. Originating in London as MCPconference and paired with ContainerDays editions in Hamburg, London, and Singapore, the program focuses on practitioner-led talks, hands-on workshops, and real deployment stories without vendor pitches.',
+    impact:
+      'Production AI systems increasingly fail at the boundary between agent protocols and cloud-native infrastructure. By uniting Kubernetes, platform engineering, observability, and security with MCP, agent infrastructure, evaluation, and governance, ContainerDays & AI Context New York curates battle-tested architectures and operating models from teams running both layers at scale.',
+    responsibilities: [
+      'Evaluate submitted technical artifacts, architectures, and session proposals on Sessionize across cloud-native and agentic AI tracks.',
+      'Assess practical engineering depth, reproducibility, technical trade-offs, and production lessons while filtering out sales pitches.',
+      'Score proposals across core themes including pilot-to-production agents, MCP and context infrastructure, security/governance, and platform cost.',
+    ],
+    topics: ['Agentic AI', 'MCP & Context', 'Cloud-Native & Kubernetes', 'Platform Engineering', 'AI Evaluation & Governance'],
   },
 ];
 
