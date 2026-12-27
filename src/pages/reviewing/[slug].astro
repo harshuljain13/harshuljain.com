@@ -112,6 +112,11 @@ const related = reviewing.filter(r => r.slug !== item.slug);
                 OpenReview venue ↗
               </a>
             )}
+            {item.sessionizeUrl && (
+              <a href={item.sessionizeUrl} target="_blank" rel="noopener" class="btn-ghost !px-4 !py-2 justify-center text-[13px]">
+                Sessionize event ↗
+              </a>
+            )}
             <a href={profile.links.openreview} target="_blank" rel="noopener" class="btn-ghost !px-4 !py-2 justify-center text-[13px]">
               OpenReview profile ↗
             </a>
@@ -128,7 +133,7 @@ const related = reviewing.filter(r => r.slug !== item.slug);
     {related.length > 0 && (
       <section class="mt-20 pt-12 border-t border-line">
         <h2 class="text-sm font-mono uppercase tracking-[0.18em] text-muted mb-7">More peer review</h2>
-        <div class="grid md:grid-cols-3 gap-4">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {related.map(r => (
             <a href={`/reviewing/${r.slug}`} class="card group block !p-5">
               <span class="chip chip-accent mb-3">{r.role}</span>
